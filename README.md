@@ -11,11 +11,10 @@ skills/
     SKILL.md             # required: frontmatter name + description
     references/          # optional: docs loaded on demand
     scripts/             # optional: helper scripts
-templates/skill/SKILL.md # copy this to start a new skill (never installed)
 scripts/install.sh       # dev install: symlink skills into ~/.claude/skills
 ```
 
-Everything under `skills/` is published; keep drafts and templates elsewhere.
+Everything under `skills/` is published; keep drafts elsewhere.
 
 ## Install with npx skills
 
@@ -46,8 +45,9 @@ The script never overwrites an existing skill of the same name; it prints
 
 ## New skill
 
+Ask Claude to create it (for example with the `skill-creator` skill) in
+`skills/<skill-name>/SKILL.md`, then run:
+
 ```bash
-cp -r templates/skill skills/<skill-name>
-# edit name/description in SKILL.md, then:
 scripts/install.sh
 ```
